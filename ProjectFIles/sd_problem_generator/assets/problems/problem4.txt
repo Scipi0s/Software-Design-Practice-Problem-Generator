@@ -1,0 +1,12 @@
+BYU IDAHO 
+Final Exam : Sum the Rectangle 
+CSE 130: Algorithm Design 
+Mary is playing a game where the objective is to control the largest amount of real estate on the board. The board consists of a large grid where each location on the grid has a point value. Mary's score is determined by the sum of the points on the grid of a rectangle that she controls. Mary thinks it is tedious to sum the points herself so she writes a program to do it for her. 
+Assignment Definition 
+You are given a two-dimensional array of integers where each location in the array corresponds to the point value in Mary's game. When Mary has successfully gained control of a rectangle, that area is represented by two coordinates. Each coordinate corresponds to opposite sides of the rectangle. For example, if Mary's coordinates are (5, 2) and (6, 4), then she controls the following locations: { (5,2), (5, 3), (5, 4), (6, 2), (6, 3), and (6, 4)}. Your program is to read the grid from a file, prompt Mary for her coordinates, and display her score. 
+Please do the following: 
+Create a representation of a solution to this problem using any combination of design tools presented this semester 
+Evaluate the quality of your design using appropriate metrics presented this semester Validate the design by applying appropriate quality tools or techniques 
+CSE 130: Algorithm Design | Final Exam : Sum the Rectangle 
+1 
+4 

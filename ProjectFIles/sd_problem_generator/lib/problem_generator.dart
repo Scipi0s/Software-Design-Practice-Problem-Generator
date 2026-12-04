@@ -47,7 +47,7 @@ class ProblemGenerator {
 
     final response = await _ollama.generateText(prompt);
 
-    final generatedProblem = Problem.fromJson(response as Map<String, dynamic>);
+    final generatedProblem = Problem.fromJson(response);
 
     return generatedProblem;
   }

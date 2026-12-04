@@ -1,0 +1,30 @@
+BYU IDAHO
+
+Final Exam : Typos
+CSE 131: Modularization Design
+ 
+Tom is a messy typist. He is constantly putting spaces where they do not belong, leaving the Caps Lock set, using LEET rather than full words, or forgetting to Capitalize certain words. He would like to write a program to fix his common mistakes: 
+Input: hI MOM.how are u? 
+Output: Hi mom. How are you? 
+Note that the list of common words that he LEETS is commonly changing. Right now, the list is:
+ 
+Leet | Word 
+u      |  you 
+bi     |  bye 
+n      |  and 
+r      | are 
+Y      | why
+ 
+Write a program to clean up Tom's typos. 
+Assignment Definition 
+Create a design for a program that will clean up Tom's typos. This design must have the following components: 
+1. Structure Chart 
+2. Data Flow Diagram 
+3. Pseudocode for the most important function 
+4. Algorithmic Efficiency calculation on one function 
+5. Maintainability determination 
+6. Cohesion and Coupling determination on every function 
+7. Program Trace 
+8. Test Cases 
+
+| CSE 131: Modularization Design | Final Exam: Typos 

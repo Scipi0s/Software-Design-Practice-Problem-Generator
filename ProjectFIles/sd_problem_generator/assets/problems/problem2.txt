@@ -1,0 +1,9 @@
+BYU IDAHO 
+Final Exam: ATM 
+CSE 230: Encapsulation Design 
+The software managing an ATM needs a class to keep track of the currency that is currently in the machine. There are four types of currency: $1, $5, $10, and $20. When the machine is reloaded, then the operator will input how many bills of a given denomination are added into each stack. The operator can ask at any time how many bills there are and of each denomination. The operator can query how much money is currently in the ATM. Finally, the system can also request bills to be dispensed - one at a time. 
+
+Assignment Definition 
+Create a design for a class to keep track of the currency in the ATM. All aspects of the design need to be presented. Also, determine the quality level of the design according to the design metrics discussed this semester. Justify each quality level. Finally, create one unit test. 
+
+CSE 230: Encapsulation Design | Final Exam : ATM 

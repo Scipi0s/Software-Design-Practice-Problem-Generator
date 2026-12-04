@@ -1,0 +1,7 @@
+BYU IDAHO 
+Final Exam: Asteroids 
+CSE 230: Encapsulation Design 
+In 1979, Atari released the arcade game "Asteroids." This game featured a user-controlled ship the user controls. There are also large, medium, and small rocks which the user is required to shoot. Additionally, there occasionally appear alien saucers which move randomly and shoot bullets. 
+Assignment Definition 
+Create a design for a class to keep track the collection of asteroids. You can assume that a class exists (called Rock) which contains all the information necessary to create, destroy, draw, and move the three types of rocks (large, medium, and small). Also, determine the quality level of the design according to the design metrics discussed this semester. Justify each quality level. Finally, create one unit test. 
+| CSE 230: Encapsulation Design | Final Exam : Asteroids 

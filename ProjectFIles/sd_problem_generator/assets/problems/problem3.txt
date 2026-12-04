@@ -1,0 +1,24 @@
+BYU IDAHO 
+Final Exam: Password 
+CSE 131: Modularization Design 
+Paul has to generate a unique password for each of his many accounts. This can get tiring! How can he continue to come up with strong passwords! To help him with this task, we wrote a program which will help him compute the strength of the password (it will not actually compute the strength, just count the number of types of characters in the password). This program will count the number of numbers, lowercase letters, and other types of symbols. 
+Password: Termin8r! 
+Spaces: 0 
+Numbers: 1 
+Lowercase: 6 
+Uppercase: 1 
+Common symbols: 1 
+Uncommon symbols: 0 
+Note that each account could potentially have a different requirements for a password, including the symbols that are allowed. 
+Assignment Definition 
+Create a design for a program that will compute password strength for Paul. This design must have the following components: 
+1. Structure Chart 
+2. Data Flow Diagram 
+3. Pseudocode for the most important function 
+4. Algorithmic Efficiency calculation on one function 
+5. Maintainability determination 
+6. Cohesion and Coupling determination on every function 
+7. Program Trace 
+8. Test Cases 
+
+| CSE 131: Modularization Design | Final Exam : Password 

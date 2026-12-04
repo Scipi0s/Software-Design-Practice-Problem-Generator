@@ -8,7 +8,7 @@ class OllamaManager {
   final String _model;
   final http.Client _client = http.Client();
 
-  Future<String> generateText(String prompt) async {
+  Future<Map<String,dynamic>> generateText(String prompt) async {
   Map<String,dynamic> payload = { 
     'model': _model, 
     'prompt': prompt, 
