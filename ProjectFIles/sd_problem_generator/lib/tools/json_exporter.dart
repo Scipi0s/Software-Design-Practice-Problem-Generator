@@ -1,19 +1,14 @@
 import 'dart:io';
-import 'package:path_provider/path_provider.dart';
+
 
 class JsonExporter {
   static const String _fileName =
-      'problems.json';
+      'assets/problems.json';
 
   Future<String> exportJson(
     String jsonContent,
   ) async {
-    final directory =
-        await getApplicationDocumentsDirectory();
-
-    final file = File(
-      '${directory.path}/$_fileName',
-    );
+    final file = File(_fileName);
 
     await file.writeAsString(
       jsonContent,
@@ -23,12 +18,7 @@ class JsonExporter {
   }
 
   Future<String> loadJson() async {
-    final directory =
-        await getApplicationDocumentsDirectory();
-
-    final file = File(
-      '${directory.path}/$_fileName',
-    );
+    final file = File(_fileName);
 
     if (!await file.exists()) {
       throw Exception(
@@ -40,12 +30,7 @@ class JsonExporter {
   }
 
   Future<bool> jsonExists() async {
-    final directory =
-        await getApplicationDocumentsDirectory();
-
-    final file = File(
-      '${directory.path}/$_fileName',
-    );
+    final file = File(_fileName);
 
     return await file.exists();
   }

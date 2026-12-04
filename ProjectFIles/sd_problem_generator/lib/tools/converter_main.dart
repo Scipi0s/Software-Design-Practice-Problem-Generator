@@ -35,8 +35,9 @@ Future<void> main() async {
 
     print('Conversion complete.');
     print('JSON saved to: $savePath');
-  } catch (e) {
-    print('Conversion failed.');
-    print(e);
-  }
+  } catch (e, stackTrace) {
+  print('Conversion failed.');
+  print(e);
+  print(stackTrace);
+}
 }

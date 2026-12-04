@@ -9,7 +9,7 @@ class OllamaManager {
   final http.Client _client = http.Client();
 
   Future<Map<String,dynamic>> generateText(String prompt) async {
-  Map<String,dynamic> payload = { 
+  final payload = { 
     'model': _model, 
     'prompt': prompt, 
     'stream': false, 
@@ -20,9 +20,7 @@ class OllamaManager {
     headers: {
       'Content-Type': 'application/json',
     },
-    body: jsonEncode({
-      payload
-    }),
+    body: jsonEncode(payload),
   );
 
   if (response.statusCode != 200) {
@@ -34,7 +32,32 @@ class OllamaManager {
   final Map<String, dynamic> data =
       jsonDecode(response.body);
 
-  return data['response'] ?? '';
+  final String responseText =
+      data['response'];
+
+  // print(responseText);
+
+  String cleanedResponse =
+    responseText
+        .replaceAll(
+            RegExp(r'```json\s*',
+                caseSensitive: false),
+            '')
+        .replaceAll('```', '')
+        .trim();
+
+  // print('----- CLEANED RESPONSE -----');
+  // print(cleanedResponse);
+
+  try {
+  return jsonDecode(cleanedResponse);
+  }
+  catch (e) {
+    print('Failed JSON:');
+    print(cleanedResponse);
+
+    rethrow;
+  }
 }
 
 void disposeClient() {

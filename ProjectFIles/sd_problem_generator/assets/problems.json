@@ -1,0 +1,27 @@
+[
+  {
+    "problem_title": "Design for a class to keep track of the collection of asteroids in the Asteroids game",
+    "problem_description": "Create a design for a class that manages the collection of asteroids in the Asteroids game. Assume the existence of a Rock class that handles creation, destruction, drawing, and movement of large, medium, and small asteroids. Additionally, evaluate the quality of the design based on the design metrics discussed in class and provide justification for each quality level. Finally, develop one unit test for the design.",
+    "assignment_definition": "Create a design for a class to manage the collection of asteroids in the Asteroids game. Assume the existence of a Rock class. Evaluate the quality of the design using the design metrics discussed in class and justify each quality level. Develop one unit test for the design."
+  },
+  {
+    "problem_title": "ATM Currency Management System",
+    "problem_description": "Design a class to manage currency in an ATM. The class should handle operations like adding currency, querying the amount of money, and dispensing bills. The design should be evaluated based on design metrics discussed in the course.",
+    "assignment_definition": "Create a design for the ATM currency management system class. Document all aspects of the design. Evaluate the design quality using the course metrics. Justify each quality level. Provide a unit test for the system."
+  },
+  {
+    "problem_title": "Password Strength Analysis",
+    "problem_description": "Paul needs a program to compute the strength of passwords based on the number of different types of characters: numbers, lowercase letters, uppercase letters, common symbols, and uncommon symbols. The program should be modular and designed with the following considerations: Structure Chart, Data Flow Diagram, Pseudocode, Algorithmic Efficiency, Maintainability, Cohesion and Coupling, Program Trace, and Test Cases.",
+    "assignment_definition": "Design a program to compute password strength. The program should include the following components:\n1. Structure Chart\n2. Data Flow Diagram\n3. Pseudocode for the most important function\n4. Algorithmic Efficiency calculation on one function\n5. Maintainability determination\n6. Cohesion and Coupling determination on every function\n7. Program Trace\n8. Test Cases"
+  },
+  {
+    "problem_title": "Sum the Rectangle",
+    "problem_description": "Mary is playing a game where she needs to control the largest amount of real estate on a grid. Each location on the grid has a point value, and her score is determined by the sum of the points on the grid of a rectangle that she controls. She needs a program to sum the points on the grid of a rectangle defined by two coordinates.",
+    "assignment_definition": "You are given a two-dimensional array of integers representing the point values on Mary's game board. When Mary has successfully gained control of a rectangle, that area is represented by two coordinates. Your program is to read the grid from a file, prompt Mary for her coordinates, and display her score. You need to create a solution using design tools, evaluate its quality, and validate it using appropriate techniques."
+  },
+  {
+    "problem_title": "Typos Correction Program Design",
+    "problem_description": "Tom is a messy typist who needs a program to fix common typing mistakes such as using LEET speak, forgetting capitalization, and leaving spaces where they do not belong. The program should be designed to handle a changing list of LEET words and their corresponding correct words. It should also include components like a structure chart, data flow diagram, pseudocode, efficiency analysis, maintainability, cohesion, coupling, and test cases.",
+    "assignment_definition": "Design a program to clean up Tom's typos with the following requirements:\n1. Structure Chart\n2. Data Flow Diagram\n3. Pseudocode for the most important function\n4. Algorithmic Efficiency calculation on one function\n5. Maintainability determination\n6. Cohesion and Coupling determination on every function\n7. Program Trace\n8. Test Cases"
+  }
+]

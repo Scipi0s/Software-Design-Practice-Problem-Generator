@@ -1,7 +1,7 @@
 //imports
 import 'package:sd_problem_generator/ollama_manager.dart';
 import 'package:sd_problem_generator/problem.dart';
-import 'package:flutter/services.dart';
+import 'dart:io';
 
 
 
@@ -23,8 +23,7 @@ class ProblemConverter{
 
     for(final filepath in _problemFiles){
       try{
-        final text = await rootBundle.loadString(filepath);
-
+        final text = await File(filepath).readAsString();
         final cleanedText = _normalizeText(text);
 
         if (cleanedText.isNotEmpty){
@@ -53,10 +52,15 @@ class ProblemConverter{
     
     final prompt = StringBuffer();
 
-    prompt.writeln('Analyze the following text extracted from a software design problem text file.' 
-    'Extract the relevant details and map them to the required fields. ' 
-    'Return ONLY a valid JSON object matching this exact schema: { "project_title": "string", "project_description": "string", "assignment_definition": "string" }' 
-    'Do not include markdown formatting or conversational filler. ');
+    prompt.writeln(
+      'Analyze the following text extracted from a software design problem text file. '
+      'Extract the relevant details and map them to the required fields. '
+      'Return ONLY a valid JSON object matching this exact schema: '
+      '{ "problem_title": "string", '
+      '"problem_description": "string", '
+      '"assignment_definition": "string" } '
+      'Do not include markdown formatting or conversational filler.'
+    );
 
     prompt.writeln('Problem: $problemText');
 
