@@ -4,7 +4,7 @@ import 'package:sd_problem_generator/problem_generator.dart';
 import 'package:flutter/foundation.dart';
 
 class ProblemManager {
-  ValueNotifier<Problem?> result = ValueNotifier(null);
+  final ValueNotifier<Problem?> result = ValueNotifier(null);
 
   final ProblemRandomizer _randomizer;
   final ProblemGenerator _generator;
@@ -14,18 +14,25 @@ class ProblemManager {
     required this._randomizer,
   });
 
-  Future<void> useGenerator() async {
-    //displayResult();
-    result.value = await _generator.generateProblem();
-
+  Future<void> useGenerator(List<String> objectives) async {
+   try {
+    result.value =
+        await _generator.generateProblem(objectives);
+  } catch (e) {
+    print(
+      'Failed to generate problem: $e',
+    );
+  }
   }
 
   void useRandomizer() {
-    //displayResult();
+    
     result.value = _randomizer.selectRandomProblem();
 
   }
 
-  
+  void dispose() {
+    result.dispose();
+  }
 
 }

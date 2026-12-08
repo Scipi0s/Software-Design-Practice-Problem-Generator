@@ -1,13 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:sd_problem_generator/problem_generator_page.dart';
+import 'package:sd_problem_generator/problem_generator.dart';
 import 'package:sd_problem_generator/problem_randomizer.dart';
+import 'package:sd_problem_generator/problem_manager.dart';
+import 'package:sd_problem_generator/problem_repository.dart';
+import 'package:sd_problem_generator/ollama_manager.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final repository = ProblemRepository();
+
+  await repository.loadProblems();
+
+  final ollama = OllamaManager();
+
+  final manager = ProblemManager(
+    generator: ProblemGenerator(
+      ollama,
+      repository,
+    ),
+    randomizer: ProblemRandomizer(
+      repository,
+    ),
+  );
+
+  runApp(MyApp(manager: manager,));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final ProblemManager manager;
+
+  const MyApp({super.key,required this.manager,});
 
   // This widget is the root of your application.
   @override
@@ -32,13 +56,15 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.blue),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: MyHomePage(title: 'Flutter Demo Home Page', manager: manager,),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+  final String title;
+  final ProblemManager manager;
+  const MyHomePage({super.key, required this.title, required this.manager,});
 
   // This widget is the home page of your application. It is stateful, meaning
   // that it has a State object (defined below) that contains fields that affect
@@ -49,7 +75,7 @@ class MyHomePage extends StatefulWidget {
   // used by the build method of the State. Fields in a Widget subclass are
   // always marked "final".
 
-  final String title;
+  
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -105,7 +131,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   foregroundColor: Colors.white,      // Text and icon color
                 ),
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => ProblemRandomizerPage()));
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => ProblemRandomizerPage(manager: widget.manager,)));
                 },
               child: const Text('Practice Problem Randomizer'),
               ),
@@ -116,7 +142,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   foregroundColor: Colors.white,      // Text and icon color
                 ),
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => ProblemGeneratorPage()));
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => ProblemGeneratorPage(manager: widget.manager,)));
                 },
                 child: const Text('Practice Problem Generator'),
               ),

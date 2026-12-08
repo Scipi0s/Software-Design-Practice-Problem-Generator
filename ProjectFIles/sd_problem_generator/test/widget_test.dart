@@ -1,30 +1,101 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+//import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:sd_problem_generator/main.dart';
+import 'package:sd_problem_generator/problem.dart';
+import 'package:sd_problem_generator/problem_manager.dart';
+import 'package:sd_problem_generator/problem_repository.dart';
+import 'package:sd_problem_generator/problem_generator.dart';
+import 'package:sd_problem_generator/problem_randomizer.dart';
+import 'package:sd_problem_generator/ollama_manager.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  group('Problem Serialization Tests', () {
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test(
+      'Problem converts to and from JSON correctly',
+      () {
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+        final originalProblem = Problem(
+          problemTitle: 'Test Problem',
+          problemDescription:
+              'Test Description',
+          assignmentDefinition:
+              'Test Assignment',
+        );
+
+        final json =
+            originalProblem.toJson();
+
+        final restoredProblem =
+            Problem.fromJson(json);
+
+        expect(
+          restoredProblem.problemTitle,
+          originalProblem.problemTitle,
+        );
+
+        expect(
+          restoredProblem.problemDescription,
+          originalProblem.problemDescription,
+        );
+
+        expect(
+          restoredProblem.assignmentDefinition,
+          originalProblem.assignmentDefinition,
+        );
+      },
+    );
+  });
+
+  group('Application Widget Tests', () {
+
+    testWidgets(
+      'Home page displays navigation buttons',
+      (WidgetTester tester) async {
+
+        final repository =
+            ProblemRepository();
+
+        final manager =
+            ProblemManager(
+          generator: ProblemGenerator(
+            OllamaManager(),
+            repository,
+          ),
+          randomizer: ProblemRandomizer(
+            repository,
+          ),
+        );
+
+        await tester.pumpWidget(
+          MyApp(
+            manager: manager,
+          ),
+        );
+
+        expect(
+          find.text(
+            'Practice Problem Randomizer',
+          ),
+          findsOneWidget,
+        );
+
+        expect(
+          find.text(
+            'Practice Problem Generator',
+          ),
+          findsOneWidget,
+        );
+
+        expect(
+          find.textContaining(
+            'Software Design Problem Generator',
+          ),
+          findsOneWidget,
+        );
+      },
+    );
   });
 }

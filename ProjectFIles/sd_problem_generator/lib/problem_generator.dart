@@ -28,22 +28,40 @@ class ProblemGenerator {
     return examples;
   }
 
-  String buildPrompt(){
+  String buildPrompt(List<String> objectives){
     List<Problem> examples = selectContextProblems();
+    final objectiveText =
+      objectives.join(', ');
 
-    String prompt = "You are a software design specialist creating design problems to train college students on. Study the following JSON examples and generate a new problem mapping the result to the required fields. ";
+    final prompt = StringBuffer();
+
+    prompt.writeln('You are a software design specialist creating design problems to train college students on.' 
+      'Study the following JSON examples and generate a new problem mapping the result to the required fields. '
+    );
+
+    
 
     for (var entry in examples) {
-      prompt += '$entry';
+      prompt.writeln('$entry');
     }
 
-    prompt += 'Return ONLY a valid JSON object matching this exact schema: { "project_title": "string", "project_description": "string", "assignment_definition": "string" } Do not include markdown formatting or conversational filler. ';
+    prompt.writeln(
+      'Return ONLY a valid JSON object matching this exact schema: '
+      '{ "problem_title": "string", '
+      '"problem_description": "string", '
+      '"assignment_definition": "string" } '
+      'Do not include markdown formatting or conversational filler.'
+    );
 
-    return prompt;
+    prompt.writeln('The result must include the following objectives in its assignment_definition: ');
+
+    prompt.writeln(objectiveText);
+
+    return prompt.toString();
   }
 
-  Future<Problem> generateProblem() async {
-    final prompt = buildPrompt();
+  Future<Problem> generateProblem(List<String> objectives) async {
+    final prompt = buildPrompt(objectives);
 
     final response = await _ollama.generateText(prompt);
 

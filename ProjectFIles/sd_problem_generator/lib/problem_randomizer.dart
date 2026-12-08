@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
+import 'package:sd_problem_generator/problem_manager.dart';
 import 'package:sd_problem_generator/problem_repository.dart';
 import 'package:sd_problem_generator/problem.dart';
-//import 'package:sd_problem_generator/main.dart';
+
+
 
 class ProblemRandomizerPage extends StatefulWidget {
-  const ProblemRandomizerPage({super.key});
+
+  final ProblemManager manager;
+
+  const ProblemRandomizerPage({super.key,
+    required this.manager,});
 
 
   @override
@@ -13,10 +19,8 @@ class ProblemRandomizerPage extends StatefulWidget {
 }
 
 class _ProblemRandomizerPageState extends State<ProblemRandomizerPage> {
-  final ListRandomizer _randomizer = ListRandomizer();
 
-  String _title = '';
-  String _description = '';
+
 
   @override
   Widget build(BuildContext context) {
@@ -35,29 +39,45 @@ class _ProblemRandomizerPageState extends State<ProblemRandomizerPage> {
 
             ElevatedButton(
               onPressed: () {
-                final result = _randomizer.selectRandomItem();
-
-                setState(() {
-                  _title = result.$1;
-                  _description = result.$2;
-                });
-              },
+              widget.manager.useRandomizer();
+            },
               child: const Text('Randomize'),
             ),
 
             const SizedBox(height: 16),
 
-            Text(
-              _title,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            ValueListenableBuilder<Problem?>(
+            valueListenable: widget.manager.result,
+            builder: (context, problem, child) {
+              if (problem == null) {
+                return const Text(
+                  'No problem selected yet.',
+                );
+              }
 
-            Text(
-              _description,
-              textAlign: TextAlign.center,
+              return Column(
+                children: [
+                  Text(
+                    problem.problemTitle,
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      problem.problemDescription,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      problem.assignmentDefinition,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                );
+              },
             ),
           ],
         ),
@@ -67,30 +87,21 @@ class _ProblemRandomizerPageState extends State<ProblemRandomizerPage> {
 }
 
 
-class ListRandomizer {
-  final List<(String, String)> _scenarioList = [
-    ('Title1', 'Description1'),
-    ('Title2', 'Description2'),
-    ('Title3', 'Description3'),
-    ('Title4', 'Description4'),
-    ('Title5', 'Description5'),
-  ];
-
-  final Random _random = Random();
-
-  (String, String) selectRandomItem() {
-    int randomIndex = _random.nextInt(_scenarioList.length);
-    return _scenarioList[randomIndex];
-  }
-}
 
 class ProblemRandomizer {
-  late ProblemRepository problemRepo;
+  final ProblemRepository problemRepo;
   final Random _random = Random();
 
+  ProblemRandomizer(this.problemRepo);
+
   Problem selectRandomProblem(){
-    List<Problem> problems = problemRepo.getProblems();
-    int randomIndex = _random.nextInt(problems.length);
+    final problems = problemRepo.getProblems();
+
+    if(problems.isEmpty){
+      throw Exception('No problems to randomize');
+    }
+
+    final randomIndex = _random.nextInt(problems.length);
 
     return problems[randomIndex];
   }
