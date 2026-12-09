@@ -53,7 +53,9 @@ class _ProblemGeneratorPageState extends State<ProblemGeneratorPage> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary
       ),
-      body: Center(
+      body: SingleChildScrollView(
+        child: Padding(
+        padding: const EdgeInsets.all(16.0),
 
         child: Column(
 
@@ -124,11 +126,12 @@ class _ProblemGeneratorPageState extends State<ProblemGeneratorPage> {
                       problem.assignmentDefinition,
                       textAlign: TextAlign.center,
                     ),
-                  ],
-                );
-              },
-            ),
-          ],
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
